@@ -3,258 +3,702 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>115-116年 公立教師調薪視覺化試算</title>
-<meta name="description" content="整合115年7月定額加給調增2,000元與116年1月通案調薪4%的公立教師薪資視覺化試算工具">
+<title>115-116年公立教師調薪試算｜現代海洋版</title>
+<meta name="description" content="整合115年7月定額加給調增2,000元與116年1月通案調薪4%的公立教師薪資視覺化試算工具。">
+<meta property="og:title" content="115-116年公立教師調薪試算">
+<meta property="og:description" content="用互動圖表快速比較現行、115年7月與116年1月後的月薪變化。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/ocean-current.png">
+<meta name="theme-color" content="#0b7189">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
 :root{
-  --blue:#2563eb; --blue-dark:#1d4ed8; --blue-light:#eff6ff;
-  --green:#10b981; --green-dark:#059669; --green-light:#ecfdf5;
-  --orange:#f59e0b; --orange-light:#fffbeb;
-  --ink:#0f172a; --ink-2:#334155; --ink-3:#64748b;
-  --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff;
-  --radius:16px;
-  --shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.07);
+  --deep:#073044;
+  --deep-2:#102a3a;
+  --ocean:#0b7189;
+  --teal:#2a9d8f;
+  --foam:#e8f7f3;
+  --foam-2:#f4fbf8;
+  --sand:#f4a261;
+  --coral:#e76f51;
+  --ink:#10222f;
+  --ink-2:#48636f;
+  --ink-3:#71848c;
+  --line:#d6e6e6;
+  --line-strong:#b9d6d3;
+  --surface:#ffffff;
+  --radius:8px;
+  --shadow:0 16px 45px rgba(7,48,68,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans TC',-apple-system,'Microsoft JhengHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-
-/* header */
-header{background:var(--card);border-bottom:1px solid var(--line);padding:44px 0 30px;text-align:center}
-header h1{font-size:clamp(24px,4vw,38px);font-weight:900;letter-spacing:.02em}
-header .sub{color:var(--blue);font-weight:500;margin-top:8px;font-size:clamp(14px,2vw,17px)}
-.disclaimer{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--orange-light);border:1px solid #fde68a;color:#92400e;font-size:13px;font-weight:700;padding:7px 16px;border-radius:999px}
-
-/* input card */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px}
-.inputs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
-@media(max-width:800px){.inputs{grid-template-columns:1fr}}
-.field label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:12px}
-.field label .ico{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;background:var(--blue-light);color:var(--blue);border-radius:6px;font-size:13px}
-select{width:100%;font:inherit;font-size:16px;font-weight:500;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer;transition:border-color .15s}
-select:focus{outline:none;border-color:var(--blue)}
-.hint{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13.5px;color:var(--ink-3)}
-
-/* stage cards */
-.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
-@media(max-width:900px){.stages{grid-template-columns:1fr}}
-.stage{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;position:relative;overflow:hidden}
-.stage.s1{border-color:var(--green)}
-.stage.s2{border-color:#3b82f6;background:linear-gradient(135deg,#fff 55%,var(--blue-light))}
-.stage h3{font-size:14.5px;font-weight:700;color:var(--ink-3)}
-.stage.s1 h3{color:var(--green-dark)}
-.stage.s2 h3{color:var(--blue-dark)}
-.stage .amt{font-size:clamp(30px,3.4vw,40px);font-weight:900;letter-spacing:-.01em;margin:6px 0 12px}
-.badges{display:flex;gap:8px;flex-wrap:wrap}
-.badge{font-size:13px;font-weight:700;padding:4px 12px;border-radius:8px;background:var(--bg);color:var(--ink-3);border:1px solid var(--line)}
-.badge.g{background:#d1fae5;color:var(--green-dark);border-color:#a7f3d0}
-.badge.g2{background:var(--green-light);color:var(--green-dark);border-color:#a7f3d0}
-.badge.b{background:var(--blue);color:#fff;border-color:var(--blue)}
-.badge.b2{background:var(--blue-light);color:var(--blue-dark);border-color:#bfdbfe}
-
-/* analysis + chart */
-.duo{display:grid;grid-template-columns:380px 1fr;gap:22px;margin-top:26px;align-items:stretch}
-@media(max-width:960px){.duo{grid-template-columns:1fr}}
-.analysis h2,.sec h2{font-size:18px;font-weight:900;display:flex;align-items:center;gap:9px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}
-.analysis h2 .ico,.sec h2 .ico{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:var(--blue-light);color:var(--blue)}
-.note{border-left:4px solid var(--green);padding:2px 0 2px 14px;margin-bottom:18px}
-.note.blue{border-color:#3b82f6}
-.note h4{font-size:14.5px;font-weight:700;color:var(--green-dark);margin-bottom:4px}
-.note.blue h4{color:var(--blue-dark)}
-.note p{font-size:14px;color:var(--ink-2)}
-.legend{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:auto}
-.legend .t{font-size:13px;font-weight:700;color:var(--ink-3);margin-bottom:10px}
-.legend .row{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink-2);margin-top:6px}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,'Microsoft JhengHei',sans-serif;
+  background:
+    linear-gradient(180deg,rgba(232,247,243,.76),rgba(255,255,255,.94) 420px),
+    var(--foam-2);
+  color:var(--ink);
+  line-height:1.65;
+}
+button,select{font:inherit}
+.wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
+.hero{
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+  background:
+    linear-gradient(90deg,rgba(7,48,68,.94),rgba(7,48,68,.72) 48%,rgba(42,157,143,.36)),
+    url("assets/ocean-current.png") center/cover no-repeat;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:92px;
+  background:linear-gradient(180deg,rgba(244,251,248,0),var(--foam-2));
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 360px;
+  gap:28px;
+  align-items:end;
+  min-height:430px;
+  padding:56px 0 86px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#bfece3;
+  font-size:.9rem;
+  font-weight:900;
+}
+.eyebrow::before{
+  content:"";
+  width:38px;
+  height:2px;
+  background:var(--sand);
+}
+h1{
+  max-width:760px;
+  margin-top:14px;
+  font-size:2.75rem;
+  line-height:1.18;
+  font-weight:900;
+}
+.hero .sub{
+  max-width:670px;
+  margin-top:18px;
+  color:#dff8f2;
+  font-size:1.08rem;
+}
+.hero-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:24px;
+}
+.hero-badges span,.mini-stat{
+  border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.11);
+  backdrop-filter:blur(18px);
+}
+.hero-badges span{
+  display:inline-flex;
+  min-height:36px;
+  align-items:center;
+  padding:6px 13px;
+  border-radius:999px;
+  color:#fff;
+  font-size:.9rem;
+  font-weight:700;
+}
+.hero-summary{
+  display:grid;
+  gap:12px;
+}
+.mini-stat{
+  border-radius:var(--radius);
+  padding:16px 18px;
+  box-shadow:0 18px 60px rgba(0,0,0,.14);
+}
+.mini-stat .k{
+  color:#c8eee7;
+  font-size:.86rem;
+  font-weight:700;
+}
+.mini-stat .v{
+  margin-top:3px;
+  color:#fff;
+  font-size:1.58rem;
+  line-height:1.25;
+  font-weight:900;
+}
+.mini-stat .s{
+  color:#bfe4dd;
+  font-size:.82rem;
+  margin-top:4px;
+}
+main{position:relative;margin-top:-54px;padding-bottom:42px}
+.control-dock{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  padding:20px;
+  border:1px solid rgba(185,214,211,.78);
+  border-radius:var(--radius);
+  background:rgba(255,255,255,.94);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+}
+.field label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--deep);
+  font-size:.96rem;
+  font-weight:900;
+  margin-bottom:10px;
+}
+.label-mark{
+  display:inline-grid;
+  width:28px;
+  height:28px;
+  place-items:center;
+  border-radius:var(--radius);
+  background:var(--foam);
+  color:var(--ocean);
+  font-size:.78rem;
+  font-weight:900;
+}
+select{
+  width:100%;
+  min-height:48px;
+  padding:12px 42px 12px 14px;
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius);
+  background-color:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%230b7189' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  color:var(--ink);
+  appearance:none;
+  cursor:pointer;
+  transition:border-color .18s,box-shadow .18s;
+}
+select:hover{border-color:var(--ocean)}
+select:focus{outline:none;border-color:var(--ocean);box-shadow:0 0 0 4px rgba(42,157,143,.16)}
+.hint{
+  min-height:35px;
+  margin-top:10px;
+  color:var(--ink-2);
+  font-size:.9rem;
+}
+.disclaimer{
+  margin-top:14px;
+  color:#6b4d14;
+  border:1px solid #f5d9a4;
+  background:#fff8e8;
+  border-radius:var(--radius);
+  padding:11px 14px;
+  font-size:.88rem;
+  font-weight:700;
+}
+.stages{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin-top:20px;
+}
+.stage{
+  position:relative;
+  overflow:hidden;
+  min-height:156px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  box-shadow:0 10px 28px rgba(7,48,68,.06);
+}
+.stage::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:5px;
+  background:var(--line-strong);
+}
+.stage.s1::before{background:var(--teal)}
+.stage.s2::before{background:linear-gradient(90deg,var(--ocean),var(--coral))}
+.stage-kicker{
+  color:var(--ink-3);
+  font-size:.82rem;
+  font-weight:900;
+}
+.stage h3{
+  margin-top:4px;
+  color:var(--ink);
+  font-size:1rem;
+  font-weight:900;
+}
+.amt{
+  margin-top:12px;
+  color:var(--deep);
+  font-size:2.05rem;
+  line-height:1.2;
+  font-weight:900;
+}
+.badges{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:4px 10px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--foam-2);
+  color:var(--ink-2);
+  font-size:.82rem;
+  font-weight:900;
+}
+.badge.g{background:#dff6ee;color:#146f62;border-color:#bce6dc}
+.badge.g2{background:#f2fbf8;color:#287769;border-color:#cfeae4}
+.badge.b{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.badge.b2{background:#fff1e9;color:#a8472d;border-color:#f1c8b8}
+.content-grid{
+  display:grid;
+  grid-template-columns:370px minmax(0,1fr);
+  gap:18px;
+  margin-top:18px;
+}
+.panel{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:rgba(255,255,255,.96);
+  box-shadow:0 10px 28px rgba(7,48,68,.06);
+}
+.analysis,.chart-card,.sec,.policy-panel{padding:22px}
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+  color:var(--deep);
+  font-size:1.06rem;
+  font-weight:900;
+}
+.section-title .icon{
+  display:inline-grid;
+  width:30px;
+  height:30px;
+  place-items:center;
+  border-radius:var(--radius);
+  background:var(--foam);
+  color:var(--ocean);
+  font-size:.8rem;
+  font-weight:900;
+}
+.note{
+  margin-top:17px;
+  padding-left:15px;
+  border-left:4px solid var(--teal);
+}
+.note.blue{border-color:var(--ocean)}
+.note h4{
+  color:var(--deep);
+  font-size:.95rem;
+  font-weight:900;
+}
+.note p{
+  margin-top:5px;
+  color:var(--ink-2);
+  font-size:.92rem;
+}
+.legend{
+  margin-top:20px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:linear-gradient(180deg,#fbfefd,#f2faf8);
+}
+.legend .t{
+  color:var(--ink-3);
+  font-size:.82rem;
+  font-weight:900;
+}
+.legend .row{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:9px;
+  color:var(--ink-2);
+  font-size:.88rem;
+}
 .dot{width:12px;height:12px;border-radius:4px;flex:none}
-.chart-card{padding:26px}
-.chart-box{position:relative;height:430px}
-@media(max-width:600px){.chart-box{height:340px}}
-
-/* detail table */
-.sec{margin-top:26px}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-thead th{font-size:13px;color:var(--ink-3);font-weight:700;background:var(--bg)}
-thead th:first-child{border-radius:10px 0 0 10px}
-thead th:last-child{border-radius:0 10px 10px 0}
-td .up{color:var(--green-dark);font-size:12.5px;font-weight:700;margin-left:6px}
-tbody tr.total td{font-weight:900;font-size:15.5px;border-top:2px solid var(--ink);background:var(--blue-light)}
+.chart-box{
+  position:relative;
+  min-height:430px;
+  height:430px;
+}
+.chart-svg{display:block;width:100%;height:100%;overflow:visible}
+.chart-grid{stroke:#dbe9e7;stroke-width:1}
+.chart-axis{fill:var(--ink-3);font-size:12px;font-weight:700}
+.chart-label{fill:var(--ink-2);font-size:13px;font-weight:900}
+.chart-total{fill:var(--deep);font-size:14px;font-weight:900}
+.chart-segment{filter:drop-shadow(0 4px 7px rgba(7,48,68,.12))}
+.sec{margin-top:18px}
 .tbl-scroll{overflow-x:auto}
-
-/* annual strip */
-.strip{margin-top:26px;background:linear-gradient(120deg,var(--blue-dark),var(--blue) 60%,#3b82f6);border-radius:var(--radius);color:#fff;padding:28px 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;box-shadow:var(--shadow)}
-@media(max-width:800px){.strip{grid-template-columns:1fr}}
-.strip .k{font-size:13.5px;opacity:.82;font-weight:500}
-.strip .v{font-size:clamp(24px,2.6vw,32px);font-weight:900;margin-top:2px}
-.strip .s{font-size:12.5px;opacity:.72;margin-top:4px}
-
-/* policy section */
-.policy{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
-@media(max-width:900px){.policy{grid-template-columns:1fr}}
-.pt{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--line)}
-.pt:last-child{border-bottom:none}
-.pt .pico{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--blue-light)}
-.pt b{display:block;font-size:15px}
-.pt .big{color:#dc2626;font-weight:900}
-.pt p{font-size:13.5px;color:var(--ink-3)}
-.claims .pt .pico{background:var(--green-light)}
-.slogan{margin-top:22px;background:linear-gradient(120deg,#065f46,var(--green-dark));border-radius:var(--radius);color:#fff;text-align:center;padding:22px;font-size:clamp(16px,2.4vw,21px);font-weight:900;letter-spacing:.05em}
-.slogan em{font-style:normal;color:#fde68a}
-
-/* compare table highlight */
-tr.hl td{background:var(--green-light);font-weight:700}
-
-footer{margin:44px 0 36px;text-align:center;color:var(--ink-3);font-size:13px}
-footer a{color:var(--blue);text-decoration:none}
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  min-width:760px;
+  font-size:.92rem;
+}
+th,td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  text-align:right;
+  white-space:nowrap;
+}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  position:sticky;
+  top:0;
+  z-index:1;
+  color:var(--ink-2);
+  background:var(--foam);
+  font-size:.82rem;
+  font-weight:900;
+}
+thead th:first-child{border-top-left-radius:var(--radius)}
+thead th:last-child{border-top-right-radius:var(--radius)}
+.up{
+  margin-left:6px;
+  color:#147a68;
+  font-size:.78rem;
+  font-weight:900;
+}
+.positive{color:#147a68;font-weight:900}
+.total-inc{color:var(--ocean);font-weight:900}
+.milestone{
+  display:inline-block;
+  margin-left:5px;
+  color:var(--ink-3);
+  font-size:.76rem;
+  font-weight:700;
+}
+tbody tr.total td{
+  border-top:2px solid var(--deep);
+  background:#eef9f5;
+  color:var(--deep);
+  font-weight:900;
+}
+tr.hl td{
+  background:#fff4ea;
+  font-weight:900;
+}
+.strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-top:18px;
+  padding:18px;
+  border-radius:var(--radius);
+  background:
+    linear-gradient(90deg,rgba(7,48,68,.94),rgba(11,113,137,.92)),
+    url("assets/ocean-current.png") center 58%/cover no-repeat;
+  color:#fff;
+  box-shadow:var(--shadow);
+}
+.strip .item{
+  min-height:112px;
+  padding:15px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:var(--radius);
+  background:rgba(255,255,255,.08);
+}
+.strip .k{color:#ccece6;font-size:.86rem;font-weight:700}
+.strip .v{margin-top:5px;font-size:1.65rem;line-height:1.2;font-weight:900}
+.strip .s{margin-top:5px;color:#c1e3dc;font-size:.82rem}
+.policy{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:18px;
+}
+.pt{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px dashed var(--line);
+}
+.pt:last-child{border-bottom:0}
+.pico{
+  display:grid;
+  width:36px;
+  height:36px;
+  place-items:center;
+  border-radius:var(--radius);
+  background:var(--foam);
+  color:var(--ocean);
+  font-size:.82rem;
+  font-weight:900;
+}
+.claims .pico{background:#fff1e9;color:var(--coral)}
+.pt b{
+  display:block;
+  color:var(--deep);
+  font-size:.95rem;
+}
+.pt .big{color:var(--coral);font-weight:900}
+.pt p{
+  margin-top:4px;
+  color:var(--ink-3);
+  font-size:.86rem;
+}
+.slogan{
+  margin-top:18px;
+  padding:22px;
+  border:1px solid #f0d2bc;
+  border-radius:var(--radius);
+  background:linear-gradient(90deg,#fff7ed,#f2fbf8);
+  color:var(--deep);
+  text-align:center;
+  font-size:1.18rem;
+  font-weight:900;
+}
+.slogan em{color:var(--coral);font-style:normal}
+.cmp-duty{
+  color:var(--ink-3);
+  font-size:.82rem;
+  font-weight:700;
+}
+footer{
+  margin:34px auto 0;
+  color:var(--ink-3);
+  text-align:center;
+  font-size:.84rem;
+}
+footer a{
+  color:var(--ocean);
+  font-weight:700;
+  text-decoration:none;
+}
 footer a:hover{text-decoration:underline}
-footer .src{margin-top:8px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-main{padding-bottom:10px}
+footer .src{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px 16px;
+  margin-top:9px;
+}
+footer .brand{
+  margin-top:14px;
+  color:var(--deep);
+  font-weight:900;
+}
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr;align-items:start;min-height:auto;padding:46px 0 92px}
+  .hero-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .content-grid,.policy{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .wrap{width:min(100% - 24px,1180px)}
+  h1{font-size:2.08rem}
+  .hero .sub{font-size:1rem}
+  .hero-summary,.control-dock,.stages,.strip{grid-template-columns:1fr}
+  .hero-badges span{width:100%;justify-content:center}
+  .chart-box{height:340px;min-height:340px}
+  .control-dock{padding:16px}
+  .stage,.analysis,.chart-card,.sec,.policy-panel{padding:18px}
+  .amt{font-size:1.78rem}
+}
+@media(max-width:460px){
+  h1{font-size:1.78rem}
+  .mini-stat .v,.strip .v{font-size:1.42rem}
+  .slogan{text-align:left;font-size:1rem}
+  th,td{padding:10px 11px}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <h1>115-116年 公立教師調薪視覺化試算</h1>
-    <div class="sub">整合「定額調增 2,000」與「通案調升 4%」之動態結構分析</div>
-    <div><span class="disclaimer">⚠️ 本試算僅供參考，實際薪額與尾數計算，請依行政院與教育部最終公告之公文為準</span></div>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Ocean Salary Dashboard</p>
+      <h1>115-116年公立教師調薪試算</h1>
+      <p class="sub">把 115 年 7 月定額加給與 116 年 1 月通案調薪整合成同一個視覺化儀表板，快速比較現行、第一階段與第二階段後的月薪變化。</p>
+      <div class="hero-badges" aria-label="調薪重點">
+        <span>115.7 加給 +2,000</span>
+        <span>116.1 通案 +4%</span>
+        <span>本薪・學研・主管加給拆解</span>
+      </div>
+    </div>
+    <div class="hero-summary" aria-label="快速摘要">
+      <div class="mini-stat">
+        <div class="k">目前選定月薪</div>
+        <div class="v" id="heroCurrent">NT$ 0</div>
+        <div class="s">以 114 年現行標準估算</div>
+      </div>
+      <div class="mini-stat">
+        <div class="k">第二階段後月薪</div>
+        <div class="v" id="heroFuture">NT$ 0</div>
+        <div class="s">115 加給後再乘 1.04</div>
+      </div>
+      <div class="mini-stat">
+        <div class="k">每月增加</div>
+        <div class="v" id="heroGain">+0</div>
+        <div class="s">依所選薪額與職務更新</div>
+      </div>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-
-  <!-- inputs -->
-  <div class="panel inputs">
-    <div class="field">
-      <label><span class="ico">💲</span>現行薪額與學歷基準</label>
-      <select id="selGrade"></select>
-      <div class="hint" id="gradeHint"></div>
-    </div>
-    <div class="field">
-      <label><span class="ico">💼</span>兼任職務與級別</label>
-      <select id="selDuty"></select>
-      <div class="hint" id="dutyHint"></div>
-    </div>
-  </div>
-
-  <!-- stage cards -->
-  <div class="stages">
-    <div class="stage">
-      <h3>現行標準 (114年)</h3>
-      <div class="amt" id="amt0">$0</div>
-      <div class="badges"><span class="badge">基準月薪</span></div>
-    </div>
-    <div class="stage s1">
-      <h3>第一階段 (115年7月起)</h3>
-      <div class="amt" id="amt1">$0</div>
-      <div class="badges"><span class="badge g" id="d1">+0</span><span class="badge g2">定額有感加給</span></div>
-    </div>
-    <div class="stage s2">
-      <h3>第二階段 (116年1月起)</h3>
-      <div class="amt" id="amt2">$0</div>
-      <div class="badges"><span class="badge b" id="d2">總計 +0</span><span class="badge b2" id="p2">(+0%)</span></div>
-    </div>
-  </div>
-
-  <!-- analysis + chart -->
-  <div class="duo">
-    <div class="panel analysis" style="display:flex;flex-direction:column">
-      <h2><span class="ico">ℹ️</span>增薪結構拆解分析</h2>
-      <div class="note">
-        <h4>115年7月：定額加給調升</h4>
-        <p>學術研究加給增加 <b>2,000</b> 元；兼任行政者，主管職務加給亦同步增加 <b>2,000</b> 元，本階段即刻獲得 <b id="phase1txt">2,000</b> 元的有感調薪，並自 115 年 7 月 1 日先行生效。</p>
+<main>
+  <div class="wrap">
+    <section class="control-dock" aria-label="試算條件">
+      <div class="field">
+        <label for="selGrade"><span class="label-mark">薪</span>現行薪額與學歷基準</label>
+        <select id="selGrade"></select>
+        <div class="hint" id="gradeHint"></div>
       </div>
-      <div class="note blue">
-        <h4>116年1月：通案調薪 4%</h4>
-        <p>建立在 115 年的加給基礎上，<b>本薪與調升後的各項加給全面再乘上 1.04</b>，發揮墊高後的乘數效應。</p>
+      <div class="field">
+        <label for="selDuty"><span class="label-mark">職</span>兼任職務與級別</label>
+        <select id="selDuty"></select>
+        <div class="hint" id="dutyHint"></div>
       </div>
-      <div class="legend">
-        <div class="t">圖表顏色圖例</div>
-        <div class="row"><span class="dot" style="background:#2563eb"></span>本薪（薪額對應月支數額）</div>
-        <div class="row"><span class="dot" style="background:#10b981"></span>學術研究加給</div>
-        <div class="row"><span class="dot" style="background:#f59e0b"></span>主管職務加給</div>
+      <div class="disclaimer" style="grid-column:1/-1">本試算僅供參考，實際薪額、尾數處理與正式適用範圍，請依行政院與教育部最終公告公文為準。</div>
+    </section>
+
+    <section class="stages" aria-label="三階段薪資摘要">
+      <article class="stage">
+        <div class="stage-kicker">Current Tide</div>
+        <h3>現行標準（114年）</h3>
+        <div class="amt" id="amt0">NT$ 0</div>
+        <div class="badges"><span class="badge">基準月薪</span></div>
+      </article>
+      <article class="stage s1">
+        <div class="stage-kicker">First Wave</div>
+        <h3>第一階段（115年7月起）</h3>
+        <div class="amt" id="amt1">NT$ 0</div>
+        <div class="badges"><span class="badge g" id="d1">+0</span><span class="badge g2">定額加給</span></div>
+      </article>
+      <article class="stage s2">
+        <div class="stage-kicker">Second Wave</div>
+        <h3>第二階段（116年1月起）</h3>
+        <div class="amt" id="amt2">NT$ 0</div>
+        <div class="badges"><span class="badge b" id="d2">總計 +0</span><span class="badge b2" id="p2">+0%</span></div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel analysis">
+        <h2 class="section-title"><span class="icon">析</span>增薪結構拆解</h2>
+        <div class="note">
+          <h4>115年7月：定額加給調升</h4>
+          <p>學術研究加給增加 <b>2,000</b> 元；兼任行政者，主管職務加給同步增加 <b>2,000</b> 元，本階段獲得 <b id="phase1txt">2,000</b> 元調薪。</p>
+        </div>
+        <div class="note blue">
+          <h4>116年1月：通案調薪 4%</h4>
+          <p>建立在 115 年加給基礎上，<b>本薪與調升後的各項加給全面乘上 1.04</b>，反映第二階段的累積效果。</p>
+        </div>
+        <div class="legend">
+          <div class="t">圖表圖例</div>
+          <div class="row"><span class="dot" style="background:#0b7189"></span>本薪（薪額對應月支數額）</div>
+          <div class="row"><span class="dot" style="background:#2a9d8f"></span>學術研究加給</div>
+          <div class="row"><span class="dot" style="background:#e76f51"></span>主管職務加給</div>
+        </div>
       </div>
-    </div>
-    <div class="panel chart-card">
-      <div class="chart-box"><canvas id="chart"></canvas></div>
-    </div>
+      <div class="panel chart-card">
+        <h2 class="section-title"><span class="icon">圖</span>三階段薪資視覺化</h2>
+        <div class="chart-box">
+          <svg id="chart" class="chart-svg" role="img" aria-label="三階段薪資堆疊長條圖" viewBox="0 0 760 390" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel sec">
+      <h2 class="section-title"><span class="icon">表</span>薪資結構明細</h2>
+      <div class="tbl-scroll">
+        <table id="detailTbl">
+          <thead><tr>
+            <th>支給項目</th><th>現行（114年）</th><th>第一階段（115年7月）</th><th>第二階段（116年1月）</th><th>兩階段合計增幅</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="年度增額摘要">
+      <div class="item"><div class="k">每月增加（第二階段全面生效後）</div><div class="v" id="mInc">+0</div><div class="s">相較 114 年現行標準</div></div>
+      <div class="item"><div class="k">116年全年增加薪資</div><div class="v" id="yInc">+0</div><div class="s">以每月增額乘以 12 個月估算</div></div>
+      <div class="item"><div class="k">總調幅</div><div class="v" id="pInc">+0%</div><div class="s">定額加給加通案 4% 之累積效果</div></div>
+    </section>
+
+    <section class="policy">
+      <div class="panel policy-panel">
+        <h2 class="section-title"><span class="icon">要</span>116年調薪重點</h2>
+        <div class="pt"><span class="pico">01</span><div><b>本俸（本薪）調升 <span class="big">4%</span></b><p>116年1月1日起實施通案調薪，本薪與各項加給全面調升 4%。</p></div></div>
+        <div class="pt"><span class="pico">02</span><div><b>學術研究費 <span class="big">+2,000 元</span></b><p>全體教師學術研究加給定額調增 2,000 元。</p></div></div>
+        <div class="pt"><span class="pico">03</span><div><b>兼任行政職務加給 <span class="big">+2,000 元</span></b><p>兼任主管職務者，主管職務加給同步定額調增 2,000 元。</p></div></div>
+        <div class="pt"><span class="pico">04</span><div><b>學術研究費、主管加給自 115 年 7 月 1 日起先行生效</b><p>定額調增部分提前於 115 年 7 月實施。</p></div></div>
+      </div>
+      <div class="panel policy-panel claims">
+        <h2 class="section-title"><span class="icon">倡</span>全教會主張</h2>
+        <div class="pt"><span class="pico">✓</span><div><b>待遇調整應合理連結經濟成長、民間薪資與物價變動</b></div></div>
+        <div class="pt"><span class="pico">✓</span><div><b>建立公開透明、可預期的待遇審議機制</b></div></div>
+        <div class="pt"><span class="pico">✓</span><div><b>教師組織應有正式參與機制</b></div></div>
+        <div class="pt"><span class="pico">✓</span><div><b>本薪調整至少應反映前次調薪以來的 CPI 變化</b></div></div>
+        <div class="pt"><span class="pico">✓</span><div><b>定期檢討學術研究費與兼任行政加給</b></div></div>
+        <div class="pt"><span class="pico">✓</span><div><b>私校教育人員與教保服務人員也應納入改革</b></div></div>
+      </div>
+    </section>
+
+    <div class="slogan">提升教育專業<em>尊嚴</em>，穩定臺灣未來<em>教育人力</em></div>
+
+    <section class="panel sec">
+      <h2 class="section-title"><span class="icon">查</span>全薪額對照速查表 <span class="cmp-duty" id="cmpDuty"></span></h2>
+      <div class="tbl-scroll">
+        <table id="cmpTbl">
+          <thead><tr>
+            <th>薪額</th><th>本薪</th><th>學術研究費<br>（現行）</th><th>現行合計</th><th>115年7月起</th><th>116年1月起</th><th>每月增加</th><th>調幅</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div>非官方試算工具。資料基準：114年公立中小學教師薪級表；115年7月2日行政院拍板之軍公教員工待遇調整方案。</div>
+      <div class="src">
+        <a href="https://www.cna.com.tw/news/aipl/202607020110.aspx" target="_blank" rel="noopener">中央社報導</a>
+        <a href="https://www.businesstoday.com.tw/article/category/183008/post/202607010073/" target="_blank" rel="noopener">今周刊報導</a>
+        <a href="https://www.cw.com.tw/article/5141854" target="_blank" rel="noopener">天下雜誌報導</a>
+        <a href="https://www.dgpa.gov.tw/" target="_blank" rel="noopener">行政院人事行政總處</a>
+      </div>
+      <div style="margin-top:8px">實際俸額表、尾數進位與適用細節以行政院、教育部正式公告為準。</div>
+      <div class="brand">© 2026 MaxChin Design</div>
+    </footer>
   </div>
-
-  <!-- detail table -->
-  <div class="panel sec">
-    <h2><span class="ico">📋</span>薪資結構明細</h2>
-    <div class="tbl-scroll">
-      <table id="detailTbl">
-        <thead><tr>
-          <th>支給項目</th><th>現行 (114年)</th><th>第一階段 (115年7月)</th><th>第二階段 (116年1月)</th><th>兩階段合計增幅</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- annual strip -->
-  <div class="strip">
-    <div><div class="k">每月增加（第二階段全面生效後）</div><div class="v" id="mInc">+$0</div><div class="s">相較 114 年現行標準</div></div>
-    <div><div class="k">116年 全年增加薪資</div><div class="v" id="yInc">+$0</div><div class="s">以每月增額 × 12 個月估算</div></div>
-    <div><div class="k">總調幅</div><div class="v" id="pInc">+0%</div><div class="s">定額加給 + 通案 4% 之累積效果</div></div>
-  </div>
-
-  <!-- policy info -->
-  <div class="policy">
-    <div class="panel">
-      <h2><span class="ico">📌</span>116年調薪重點（行政院方案）</h2>
-      <div class="pt"><span class="pico">📈</span><div><b>本俸（本薪）調升 <span class="big">4%</span></b><p>116年1月1日起實施通案調薪，本薪與各項加給全面調升 4%。</p></div></div>
-      <div class="pt"><span class="pico">💰</span><div><b>學術研究費 <span class="big">+2,000 元</span></b><p>全體教師學術研究加給定額調增 2,000 元。</p></div></div>
-      <div class="pt"><span class="pico">👔</span><div><b>兼任行政職務加給 <span class="big">+2,000 元</span></b><p>兼任主管職務者，主管職務加給同步定額調增 2,000 元。</p></div></div>
-      <div class="pt"><span class="pico">📅</span><div><b>學術研究費、主管加給 自 115 年 7 月 1 日起先行生效</b><p>定額調增部分提前於 115 年 7 月實施，不必等到 116 年。</p></div></div>
-    </div>
-    <div class="panel claims">
-      <h2><span class="ico" style="background:var(--green-light);color:var(--green-dark)">✅</span>全教會主張</h2>
-      <div class="pt"><span class="pico">✔️</span><div><b>待遇調整應合理連結經濟成長、民間薪資與物價變動</b></div></div>
-      <div class="pt"><span class="pico">✔️</span><div><b>建立公開透明、可預期的待遇審議機制</b></div></div>
-      <div class="pt"><span class="pico">✔️</span><div><b>教師組織應有正式參與機制</b></div></div>
-      <div class="pt"><span class="pico">✔️</span><div><b>本薪調整至少應反映前次調薪以來的 CPI 變化</b></div></div>
-      <div class="pt"><span class="pico">✔️</span><div><b>定期檢討學術研究費與兼任行政加給</b></div></div>
-      <div class="pt"><span class="pico">✔️</span><div><b>私校教育人員與教保服務人員也應納入改革</b></div></div>
-    </div>
-  </div>
-
-  <div class="slogan">提升教育專業<em>尊嚴</em>　穩定臺灣未來<em>教育人力</em></div>
-
-  <!-- full compare table -->
-  <div class="panel sec">
-    <h2><span class="ico">📊</span>全薪額對照速查表<span style="font-size:13px;font-weight:500;color:var(--ink-3);margin-left:6px" id="cmpDuty"></span></h2>
-    <div class="tbl-scroll">
-      <table id="cmpTbl">
-        <thead><tr>
-          <th>薪額</th><th>本薪</th><th>學術研究費<br>(現行)</th><th>現行合計</th><th>115年7月起</th><th>116年1月起</th><th>每月增加</th><th>調幅</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </div>
-
-  <footer>
-    <div>非官方試算工具・資料基準：114年公立中小學教師薪級表／115年7月2日行政院拍板之軍公教員工待遇調整方案</div>
-    <div class="src">
-      <a href="https://www.cna.com.tw/news/aipl/202607020110.aspx" target="_blank" rel="noopener">中央社報導</a>
-      <a href="https://www.businesstoday.com.tw/article/category/183008/post/202607010073/" target="_blank" rel="noopener">今周刊報導</a>
-      <a href="https://www.cw.com.tw/article/5141854" target="_blank" rel="noopener">天下雜誌報導</a>
-      <a href="https://www.dgpa.gov.tw/" target="_blank" rel="noopener">行政院人事行政總處</a>
-    </div>
-    <div style="margin-top:8px">實際俸額表與尾數進位以行政院、教育部正式公告為準。</div>
-    <div style="margin-top:14px;font-weight:700;letter-spacing:.08em;color:var(--ink-2)">© 2026 <span style="color:var(--blue)">MaxChin Design</span></div>
-  </footer>
-
 </main>
 
 <script>
-/* ===== 114年 公立中小學教師薪級資料（薪額 → 本薪月支數額） ===== */
 const BASE = {
   90:17390,100:18160,110:18920,120:19690,130:20460,140:21220,150:21990,
   160:22750,170:23520,180:24290,190:25050,200:25820,210:26580,220:27350,
@@ -263,16 +707,12 @@ const BASE = {
   500:46500,525:48030,550:49560,575:51100,600:52630,625:54160,650:55690,
   680:57220,710:59520,740:60290,770:63570
 };
-/* 薪額里程碑標註 */
 const MILESTONE = {
   190:'學士起敘',245:'碩士起敘',330:'博士起敘',450:'本薪最高',
   625:'學士最高年功',650:'碩士最高年功',680:'博士最高年功',770:'最高年功薪'
 };
-/* 學術研究加給（現行，依薪額級距） */
 function research(g){ return g<=230?23080 : g<=330?26560 : g<=450?30140 : 35780; }
-/* 組長加給依薪額級距 */
 function chiefOf(g){ return g<=230?4320 : g<=275?4870 : 5930; }
-/* 兼任職務選項 */
 const DUTIES = [
   {id:'none',  label:'無兼任行政職務', amt:()=>0},
   {id:'chief', label:'兼任行政：組長（含幼兒園教保組長）', amt:g=>chiefOf(g)},
@@ -281,10 +721,8 @@ const DUTIES = [
   {id:'pri1',  label:'國中小校長', amt:()=>10010},
   {id:'pri2',  label:'高中校長', amt:()=>13510},
 ];
-const fmt = n => '$' + n.toLocaleString('en-US');
-const fmtP = n => '+' + n.toLocaleString('en-US');
-
-/* 三階段計算：回傳 {base:[本薪,學研,主管], p1:[...], p2:[...]} */
+const fmt = n => 'NT$ ' + n.toLocaleString('zh-Hant-TW');
+const fmtP = n => '+' + n.toLocaleString('zh-Hant-TW');
 function calc(grade, dutyIdx){
   const b = BASE[grade], r = research(grade), m = DUTIES[dutyIdx].amt(grade);
   const s0 = [b, r, m];
@@ -294,13 +732,12 @@ function calc(grade, dutyIdx){
 }
 const sum = a => a.reduce((x,y)=>x+y,0);
 
-/* ---- build selects ---- */
 const selGrade = document.getElementById('selGrade');
 const grades = Object.keys(BASE).map(Number).sort((a,b)=>b-a);
 grades.forEach(g=>{
   const o = document.createElement('option');
   o.value = g;
-  o.textContent = MILESTONE[g] ? `${g} (${MILESTONE[g]})` : `${g}`;
+  o.textContent = MILESTONE[g] ? `${g}（${MILESTONE[g]}）` : `${g}`;
   selGrade.appendChild(o);
 });
 selGrade.value = 650;
@@ -308,59 +745,70 @@ selGrade.value = 650;
 const selDuty = document.getElementById('selDuty');
 DUTIES.forEach((d,i)=>{
   const o = document.createElement('option');
-  o.value = i; o.textContent = d.label;
+  o.value = i;
+  o.textContent = d.label;
   selDuty.appendChild(o);
 });
-selDuty.value = 2; // 國小主任
+selDuty.value = 2;
 
-/* ---- chart ---- */
-const ctx = document.getElementById('chart');
-const chart = new Chart(ctx, {
-  type:'bar',
-  data:{
-    labels:['現行 (114年)','第一階段 (115年7月)','第二階段 (116年1月)'],
-    datasets:[
-      {label:'本薪', data:[], backgroundColor:'#2563eb', borderRadius:4, barPercentage:.55},
-      {label:'學術研究加給', data:[], backgroundColor:'#10b981', borderRadius:4, barPercentage:.55},
-      {label:'主管職務加給', data:[], backgroundColor:'#f59e0b', borderRadius:4, barPercentage:.55},
-    ]
-  },
-  options:{
-    maintainAspectRatio:false,
-    responsive:true,
-    scales:{
-      x:{stacked:true, grid:{display:false}, ticks:{font:{family:'Noto Sans TC',weight:'700'},color:'#334155'}},
-      y:{stacked:true, border:{display:false}, grid:{color:'#e8edf4',borderDash:[4,4]},
-         ticks:{color:'#94a3b8', callback:v=>(v/1000)+'k'}}
-    },
-    plugins:{
-      legend:{display:false},
-      tooltip:{
-        backgroundColor:'#0f172a', padding:12, titleFont:{family:'Noto Sans TC',weight:'700'},
-        bodyFont:{family:'Noto Sans TC'},
-        callbacks:{
-          label:c=>` ${c.dataset.label}：${fmt(c.raw)}`,
-          footer:items=>'合計：'+fmt(items.reduce((t,i)=>t+i.raw,0))
-        }
-      }
-    }
-  }
-});
-
-/* ---- detail table rows ---- */
 function detailRow(name, v0, v1, v2){
   const inc = v2-v0;
   const d1 = v1-v0, d2 = v2-v1;
   return `<tr>
     <td>${name}</td>
     <td>${fmt(v0)}</td>
-    <td>${fmt(v1)}${d1>0?`<span class="up">▲${d1.toLocaleString()}</span>`:''}</td>
-    <td>${fmt(v2)}${d2>0?`<span class="up">▲${d2.toLocaleString()}</span>`:''}</td>
-    <td>${inc>0?`<b style="color:var(--green-dark)">+${inc.toLocaleString()}</b>`:'—'}</td>
+    <td>${fmt(v1)}${d1>0?`<span class="up">+${d1.toLocaleString('zh-Hant-TW')}</span>`:''}</td>
+    <td>${fmt(v2)}${d2>0?`<span class="up">+${d2.toLocaleString('zh-Hant-TW')}</span>`:''}</td>
+    <td>${inc>0?`<span class="positive">+${inc.toLocaleString('zh-Hant-TW')}</span>`:'-'}</td>
   </tr>`;
 }
 
-/* ---- compare table ---- */
+function renderChart(s0, s1, s2){
+  const svg = document.getElementById('chart');
+  const stages = [
+    {label:'現行', sub:'114年', values:s0},
+    {label:'第一階段', sub:'115年7月', values:s1},
+    {label:'第二階段', sub:'116年1月', values:s2},
+  ];
+  const colors = ['#0b7189','#2a9d8f','#e76f51'];
+  const names = ['本薪','學術研究加給','主管職務加給'];
+  const totals = stages.map(stage=>sum(stage.values));
+  const maxTotal = Math.ceil(Math.max(...totals) / 10000) * 10000;
+  const x0 = 74, y0 = 34, chartW = 620, chartH = 260, baseY = y0 + chartH;
+  const barW = 84;
+  const xs = [160, 380, 600];
+  const yFor = v => baseY - (v / maxTotal) * chartH;
+  const grid = Array.from({length:6},(_,i)=>{
+    const value = Math.round(maxTotal * i / 5);
+    const y = yFor(value);
+    return `<line class="chart-grid" x1="${x0}" x2="${x0 + chartW}" y1="${y}" y2="${y}"></line>
+      <text class="chart-axis" x="${x0 - 12}" y="${y + 4}" text-anchor="end">${value/1000}k</text>`;
+  }).join('');
+  const bars = stages.map((stage, stageIndex)=>{
+    let cursor = baseY;
+    const segments = stage.values.map((value, i)=>{
+      const h = Math.max(0, (value / maxTotal) * chartH);
+      const y = cursor - h;
+      cursor = y;
+      return `<rect class="chart-segment" x="${xs[stageIndex] - barW/2}" y="${y}" width="${barW}" height="${h}" rx="5" fill="${colors[i]}">
+        <title>${names[i]}：${fmt(value)}</title>
+      </rect>`;
+    }).join('');
+    return `${segments}
+      <text class="chart-total" x="${xs[stageIndex]}" y="${cursor - 12}" text-anchor="middle">${fmt(totals[stageIndex])}</text>
+      <text class="chart-label" x="${xs[stageIndex]}" y="${baseY + 34}" text-anchor="middle">${stage.label}</text>
+      <text class="chart-axis" x="${xs[stageIndex]}" y="${baseY + 54}" text-anchor="middle">${stage.sub}</text>`;
+  }).join('');
+  const legend = names.map((name,i)=>{
+    const lx = 166 + i * 168;
+    return `<rect x="${lx}" y="366" width="12" height="12" rx="3" fill="${colors[i]}"></rect>
+      <text class="chart-axis" x="${lx + 18}" y="376">${name}</text>`;
+  }).join('');
+  svg.innerHTML = `<title>三階段薪資堆疊長條圖</title>${grid}
+    <line class="chart-grid" x1="${x0}" x2="${x0}" y1="${y0}" y2="${baseY}"></line>
+    ${bars}${legend}`;
+}
+
 function renderCompare(dutyIdx, curGrade){
   const tb = document.querySelector('#cmpTbl tbody');
   document.getElementById('cmpDuty').textContent = `｜職務條件：${DUTIES[dutyIdx].label}`;
@@ -369,22 +817,23 @@ function renderCompare(dutyIdx, curGrade){
     const t0=sum(s0), t1=sum(s1), t2=sum(s2);
     const inc=t2-t0, p=(inc/t0*100).toFixed(2);
     return `<tr class="${g===curGrade?'hl':''}">
-      <td>${MILESTONE[g]?`<b>${g}</b> <span style="font-size:12px;color:var(--ink-3)">${MILESTONE[g]}</span>`:g}</td>
+      <td>${MILESTONE[g]?`<b>${g}</b><span class="milestone">${MILESTONE[g]}</span>`:g}</td>
       <td>${fmt(s0[0])}</td><td>${fmt(s0[1])}</td><td>${fmt(t0)}</td>
       <td>${fmt(t1)}</td><td><b>${fmt(t2)}</b></td>
-      <td style="color:var(--green-dark);font-weight:700">${fmtP(inc)}</td>
+      <td class="positive">${fmtP(inc)}</td>
       <td>+${p}%</td>
     </tr>`;
   }).join('');
 }
 
-/* ---- main render ---- */
 function render(){
   const g = +selGrade.value, di = +selDuty.value;
   const duty = DUTIES[di];
   const m = duty.amt(g);
   const {s0,s1,s2} = calc(g,di);
   const t0=sum(s0), t1=sum(s1), t2=sum(s2);
+  const totalGain = t2-t0;
+  const totalPct = ((totalGain)/t0*100).toFixed(2);
 
   document.getElementById('gradeHint').textContent =
     `本薪 ${fmt(BASE[g])}｜現行學術研究加給 ${fmt(research(g))}`;
@@ -394,28 +843,25 @@ function render(){
   document.getElementById('amt0').textContent = fmt(t0);
   document.getElementById('amt1').textContent = fmt(t1);
   document.getElementById('amt2').textContent = fmt(t2);
+  document.getElementById('heroCurrent').textContent = fmt(t0);
+  document.getElementById('heroFuture').textContent = fmt(t2);
+  document.getElementById('heroGain').textContent = fmtP(totalGain);
   document.getElementById('d1').textContent = fmtP(t1-t0);
-  document.getElementById('d2').textContent = '總計 ' + fmtP(t2-t0);
-  document.getElementById('p2').textContent = `(+${((t2-t0)/t0*100).toFixed(2)}%)`;
-  document.getElementById('phase1txt').textContent = (t1-t0).toLocaleString();
+  document.getElementById('d2').textContent = '總計 ' + fmtP(totalGain);
+  document.getElementById('p2').textContent = `+${totalPct}%`;
+  document.getElementById('phase1txt').textContent = (t1-t0).toLocaleString('zh-Hant-TW');
+  document.getElementById('mInc').textContent = fmtP(totalGain);
+  document.getElementById('yInc').textContent = fmtP(totalGain*12);
+  document.getElementById('pInc').textContent = `+${totalPct}%`;
 
-  document.getElementById('mInc').textContent = fmtP(t2-t0);
-  document.getElementById('yInc').textContent = fmtP((t2-t0)*12);
-  document.getElementById('pInc').textContent = `+${((t2-t0)/t0*100).toFixed(2)}%`;
+  renderChart(s0, s1, s2);
 
-  /* chart */
-  chart.data.datasets[0].data = [s0[0],s1[0],s2[0]];
-  chart.data.datasets[1].data = [s0[1],s1[1],s2[1]];
-  chart.data.datasets[2].data = [s0[2],s1[2],s2[2]];
-  chart.update();
-
-  /* detail table */
   const tb = document.querySelector('#detailTbl tbody');
   let html = detailRow('本薪', s0[0], s1[0], s2[0]);
   html += detailRow('學術研究加給', s0[1], s1[1], s2[1]);
   if(m>0) html += detailRow(`主管職務加給（${duty.label.replace('兼任行政：','')}）`, s0[2], s1[2], s2[2]);
   html += `<tr class="total"><td>合計月薪</td><td>${fmt(t0)}</td><td>${fmt(t1)}</td><td>${fmt(t2)}</td>
-    <td style="color:var(--blue-dark)">+${(t2-t0).toLocaleString()}（+${((t2-t0)/t0*100).toFixed(2)}%）</td></tr>`;
+    <td class="total-inc">+${totalGain.toLocaleString('zh-Hant-TW')}（+${totalPct}%）</td></tr>`;
   tb.innerHTML = html;
 
   renderCompare(di, g);
